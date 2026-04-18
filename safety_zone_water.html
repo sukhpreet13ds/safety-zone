@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safety Zone Water Systems – Sanford, NC</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --yellow: #F5C800;
+    --black: #0f0f0f;
+    --dark: #141414;
+    --mid: #1e1e1e;
+    --blue: #1A4E8C;
+    --light-blue: #2E7BC4;
+    --white: #f8f8f8;
+    --gray: #888;
+    --light-gray: #e8e8e8;
+    --accent: #F5C800;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Barlow', sans-serif; background: var(--black); color: var(--white); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(10,10,10,0.97); border-bottom: 3px solid var(--yellow);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 64px;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .nav-logo-badge {
+    background: var(--yellow); color: var(--black);
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem;
+    padding: 4px 10px; letter-spacing: 1px; line-height: 1.2;
+    text-align: center;
+  }
+  .nav-logo-badge span { display: block; font-size: 0.6rem; letter-spacing: 3px; }
+  .nav-links { display: flex; gap: 0; list-style: none; }
+  .nav-links a {
+    color: var(--white); text-decoration: none; font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 0 14px; height: 64px; display: flex; align-items: center;
+    border-right: 1px solid #222; transition: background 0.2s, color 0.2s;
+  }
+  .nav-links a:hover { background: var(--yellow); color: var(--black); }
+  .nav-cta {
+    background: var(--yellow); color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem;
+    letter-spacing: 2px; text-transform: uppercase; font-weight: 700;
+    padding: 10px 20px; text-decoration: none; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: #ffda00; }
+
+  /* HAMBURGER */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+  .hamburger span { width: 24px; height: 2px; background: var(--yellow); display: block; }
+  .mobile-menu {
+    display: none; position: fixed; top: 64px; left: 0; right: 0; bottom: 0;
+    background: rgba(10,10,10,0.98); z-index: 999; flex-direction: column;
+    padding: 2rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    color: var(--white); text-decoration: none; font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.4rem; letter-spacing: 2px; text-transform: uppercase;
+    padding: 14px 0; border-bottom: 1px solid #222;
+  }
+
+  /* HERO */
+  #home {
+    min-height: 100vh; display: flex; align-items: center;
+    background: linear-gradient(135deg, #0a0a0a 0%, #0f1f35 60%, #0a0a0a 100%);
+    padding: 100px 2rem 60px; position: relative; overflow: hidden;
+  }
+  #home::before {
+    content: ''; position: absolute; inset: 0;
+    background: repeating-linear-gradient(90deg, transparent, transparent 80px, rgba(245,200,0,0.03) 80px, rgba(245,200,0,0.03) 81px),
+                repeating-linear-gradient(0deg, transparent, transparent 80px, rgba(245,200,0,0.03) 80px, rgba(245,200,0,0.03) 81px);
+  }
+  .hero-inner { max-width: 1200px; margin: 0 auto; width: 100%; position: relative; z-index: 1; }
+  .hero-tag {
+    font-family: 'Barlow Condensed', sans-serif; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--yellow); font-size: 0.85rem; font-weight: 600;
+    border-left: 3px solid var(--yellow); padding-left: 12px; margin-bottom: 1.5rem;
+  }
+  .hero-h1 {
+    font-family: 'Bebas Neue', sans-serif; font-size: clamp(3.5rem, 8vw, 7rem);
+    line-height: 0.95; letter-spacing: 2px; color: var(--white); margin-bottom: 1.5rem;
+  }
+  .hero-h1 em { color: var(--yellow); font-style: normal; }
+  .hero-sub {
+    font-size: 1.15rem; color: #aaa; max-width: 540px; line-height: 1.7; margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--yellow); color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif; font-size: 1rem;
+    letter-spacing: 2px; text-transform: uppercase; font-weight: 700;
+    padding: 14px 32px; text-decoration: none; transition: background 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #ffda00; transform: translateY(-2px); }
+  .btn-outline {
+    border: 2px solid var(--white); color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif; font-size: 1rem;
+    letter-spacing: 2px; text-transform: uppercase; font-weight: 600;
+    padding: 12px 32px; text-decoration: none; transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--yellow); color: var(--yellow); }
+  .hero-stats { display: flex; gap: 3rem; margin-top: 4rem; flex-wrap: wrap; }
+  .hero-stat { }
+  .hero-stat-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; color: var(--yellow); line-height: 1;
+  }
+  .hero-stat-label {
+    font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem;
+    letter-spacing: 2px; text-transform: uppercase; color: #777; margin-top: 4px;
+  }
+
+  /* SECTION WRAPPER */
+  section { padding: 80px 2rem; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--yellow); font-size: 0.8rem; font-weight: 600;
+    border-left: 3px solid var(--yellow); padding-left: 12px; margin-bottom: 1rem;
+  }
+  .section-h2 {
+    font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1; letter-spacing: 1px; margin-bottom: 1rem;
+  }
+  .section-intro { color: #999; max-width: 620px; line-height: 1.7; margin-bottom: 3rem; }
+
+  /* WHAT'S IN YOUR WATER */
+  #water-problems { background: var(--dark); }
+  .problems-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px;
+    margin-top: 2rem;
+  }
+  .problem-chip {
+    background: var(--mid); border: 1px solid #2a2a2a;
+    padding: 14px 16px; font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem; letter-spacing: 1px; color: #ccc;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .problem-chip:hover { border-color: var(--yellow); color: var(--yellow); }
+  .problem-chip .icon { font-size: 1.3rem; margin-bottom: 6px; display: block; }
+
+  /* PROCESS */
+  #process { background: #0d0d0d; }
+  .process-steps { display: flex; gap: 0; flex-wrap: wrap; margin-top: 2rem; }
+  .process-step {
+    flex: 1; min-width: 180px; padding: 2rem 1.5rem;
+    border-left: 3px solid #222; position: relative; transition: border-color 0.2s;
+  }
+  .process-step:hover { border-color: var(--yellow); }
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 4rem; color: var(--yellow);
+    opacity: 0.25; line-height: 1; margin-bottom: 0.5rem;
+  }
+  .step-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; letter-spacing: 1px; font-weight: 600; margin-bottom: 0.5rem; }
+  .step-desc { color: #777; font-size: 0.9rem; line-height: 1.6; }
+
+  /* PRODUCT AREAS */
+  #products { background: var(--dark); }
+  .product-areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2px; margin-top: 2rem; }
+  .product-area {
+    background: var(--mid); padding: 2.5rem 2rem; position: relative;
+    overflow: hidden; cursor: pointer; transition: background 0.3s;
+  }
+  .product-area::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+    background: var(--yellow); transform: scaleY(0); transition: transform 0.3s;
+    transform-origin: bottom;
+  }
+  .product-area:hover::before { transform: scaleY(1); }
+  .product-area:hover { background: #252525; }
+  .product-area-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+  .product-area-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; margin-bottom: 0.5rem; letter-spacing: 1px;
+  }
+  .product-area-desc { color: #888; font-size: 0.9rem; line-height: 1.6; }
+  .product-area-link {
+    margin-top: 1.5rem; display: inline-block;
+    font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--yellow);
+    text-decoration: none;
+  }
+
+  /* DRINKING WATER */
+  #drinking { background: var(--blue); }
+  #drinking .section-h2 { color: var(--white); }
+  .ro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .ro-card {
+    background: rgba(0,0,0,0.3); padding: 2.5rem; border: 1px solid rgba(255,255,255,0.1);
+  }
+  .ro-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 1px; margin-bottom: 1rem; color: var(--yellow); }
+  .ro-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ro-list li { font-size: 0.88rem; color: #ddd; padding-left: 16px; position: relative; }
+  .ro-list li::before { content: '✓'; position: absolute; left: 0; color: var(--yellow); }
+  .ro-feature {
+    font-size: 1.05rem; line-height: 1.8; color: #ccc;
+  }
+  .ro-model-badge {
+    display: inline-block; background: var(--yellow); color: var(--black);
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 2px;
+    padding: 8px 20px; margin-top: 1.5rem;
+  }
+
+  /* CITY WATER */
+  #city-water { background: #0f0f0f; }
+  .product-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+  .product-card {
+    background: var(--mid); border: 1px solid #2a2a2a; padding: 2rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .product-card:hover { border-color: var(--yellow); transform: translateY(-4px); }
+  .product-card-badge {
+    background: var(--yellow); color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem; letter-spacing: 2px;
+    text-transform: uppercase; padding: 3px 8px; display: inline-block; margin-bottom: 1rem;
+  }
+  .product-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 1px; margin-bottom: 0.75rem; }
+  .product-card p { color: #888; font-size: 0.9rem; line-height: 1.6; }
+  .product-card-models { margin-top: 1.2rem; }
+  .model-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 7px 0; border-bottom: 1px solid #2a2a2a;
+    font-size: 0.82rem; color: #ccc;
+  }
+  .model-item .model-num { font-family: 'Barlow Condensed', sans-serif; color: var(--yellow); font-weight: 600; }
+
+  /* WELL WATER */
+  #well-water { background: var(--dark); }
+  .well-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+  .well-card {
+    background: #111; border-top: 4px solid var(--yellow);
+    padding: 1.8rem; transition: transform 0.3s;
+  }
+  .well-card:hover { transform: translateY(-4px); }
+  .well-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 1px; margin-bottom: 0.5rem; }
+  .well-card .model-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; color: var(--yellow); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.8rem; display: block; }
+  .well-card p { color: #888; font-size: 0.88rem; line-height: 1.6; }
+
+  /* SOFT WATER BENEFITS */
+  #soft-water { background: #0d0d0d; }
+  .benefits-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
+  .benefit-item {
+    text-align: center; padding: 2rem 1.5rem; background: var(--mid);
+    border-bottom: 3px solid transparent; transition: border-color 0.3s;
+  }
+  .benefit-item:hover { border-color: var(--yellow); }
+  .benefit-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+  .benefit-item h4 { font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .benefit-item p { color: #777; font-size: 0.88rem; line-height: 1.6; }
+
+  /* BEST FOR YOU TABLE */
+  #best-for-you { background: var(--blue); }
+  .tabs { display: flex; gap: 0; margin-bottom: 2rem; }
+  .tab-btn {
+    background: rgba(0,0,0,0.3); border: none; color: #aaa; cursor: pointer;
+    font-family: 'Barlow Condensed', sans-serif; font-size: 1rem;
+    letter-spacing: 2px; text-transform: uppercase; padding: 12px 28px;
+    transition: background 0.2s, color 0.2s; border-bottom: 3px solid transparent;
+  }
+  .tab-btn.active { background: var(--yellow); color: var(--black); border-bottom-color: var(--yellow); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .rec-table { width: 100%; border-collapse: collapse; }
+  .rec-table th { background: rgba(0,0,0,0.5); font-family: 'Barlow Condensed', sans-serif;
+    letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem; padding: 14px 16px;
+    text-align: left; color: var(--yellow); border-bottom: 2px solid var(--yellow);
+  }
+  .rec-table td { padding: 13px 16px; font-size: 0.88rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  .rec-table tr:hover td { background: rgba(255,255,255,0.04); }
+  .rec-table .model-cell { font-family: 'Barlow Condensed', sans-serif; color: var(--yellow); font-size: 0.9rem; }
+
+  /* CONTACT */
+  #contact { background: #0a0a0a; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-info { }
+  .contact-info h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 1px; margin-bottom: 1.5rem; color: var(--yellow); }
+  .contact-detail { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 1.2rem; }
+  .contact-detail-icon { font-size: 1.2rem; margin-top: 2px; color: var(--yellow); }
+  .contact-detail-text { color: #aaa; font-size: 0.95rem; line-height: 1.6; }
+  .contact-detail-text strong { color: var(--white); display: block; }
+  .contact-form { display: flex; flex-direction: column; gap: 14px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: #666; }
+  .form-group input, .form-group select, .form-group textarea {
+    background: #1a1a1a; border: 1px solid #2a2a2a; color: var(--white);
+    padding: 12px 14px; font-family: 'Barlow', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s; width: 100%;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--yellow); }
+  .form-group select option { background: #1a1a1a; }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .submit-btn {
+    background: var(--yellow); color: var(--black); border: none; cursor: pointer;
+    font-family: 'Barlow Condensed', sans-serif; font-size: 1rem;
+    letter-spacing: 2px; text-transform: uppercase; font-weight: 700;
+    padding: 14px 32px; transition: background 0.2s; align-self: flex-start;
+  }
+  .submit-btn:hover { background: #ffda00; }
+
+  /* HUGHES SUPPLY */
+  #hughes { background: var(--mid); }
+  .hughes-inner { display: flex; gap: 4rem; align-items: center; flex-wrap: wrap; }
+  .hughes-text { flex: 1; min-width: 280px; }
+  .hughes-text h2 { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; letter-spacing: 1px; margin-bottom: 1rem; }
+  .hughes-text p { color: #999; line-height: 1.7; margin-bottom: 1rem; }
+  .hughes-text .address { color: #bbb; font-size: 0.95rem; line-height: 1.8; }
+  .hughes-text .phone { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--yellow); margin: 1rem 0; }
+  .hughes-badge {
+    flex-shrink: 0; background: var(--blue); padding: 2.5rem 3rem; text-align: center;
+  }
+  .hughes-badge p { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; color: #aaa; margin-bottom: 0.5rem; }
+  .hughes-badge h3 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 2px; }
+  .hughes-badge .sub { font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; color: #ccc; margin-top: 0.5rem; }
+
+  /* FOOTER */
+  footer {
+    background: #060606; border-top: 3px solid var(--yellow);
+    padding: 3rem 2rem; text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 3px;
+    color: var(--yellow); margin-bottom: 1rem;
+  }
+  .footer-tagline { color: #555; font-size: 0.85rem; margin-bottom: 2rem; }
+  .footer-links { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem; }
+  .footer-links a { color: #555; text-decoration: none; font-size: 0.82rem; font-family: 'Barlow Condensed', sans-serif; letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--yellow); }
+  .footer-copy { color: #333; font-size: 0.75rem; }
+
+  /* DIVIDER */
+  .divider { height: 2px; background: linear-gradient(90deg, transparent, var(--yellow) 30%, var(--yellow) 70%, transparent); opacity: 0.3; }
+
+  /* UV SECTION */
+  #uv-purifier { background: #0a1520; }
+  .uv-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .uv-facts { display: flex; flex-direction: column; gap: 14px; margin-top: 1.5rem; }
+  .uv-fact {
+    display: flex; gap: 14px; align-items: flex-start;
+    background: rgba(255,255,255,0.04); padding: 14px 16px; border-left: 3px solid var(--yellow);
+  }
+  .uv-fact-icon { color: var(--yellow); font-size: 1rem; margin-top: 2px; flex-shrink: 0; }
+  .uv-fact p { color: #bbb; font-size: 0.88rem; line-height: 1.6; }
+
+  /* NOTIFICATION */
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem; background: var(--yellow); color: var(--black);
+    padding: 1rem 1.5rem; font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem; letter-spacing: 1px; z-index: 9999;
+    transform: translateY(100px); opacity: 0; transition: all 0.4s;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* SCROLL ANIMATION */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s, transform 0.6s; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: flex; }
+    .ro-grid, .contact-grid, .uv-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .benefits-grid { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .hughes-inner { flex-direction: column; gap: 2rem; }
+    .hero-h1 { font-size: 3rem; }
+  }
+  @media (max-width: 480px) {
+    .benefits-grid { grid-template-columns: 1fr; }
+    section { padding: 60px 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">
+    <div class="nav-logo-badge">SAFETY ZONE<span>WATER SYSTEMS</span></div>
+  </a>
+  <ul class="nav-links">
+    <a href="#water-problems">Water Problems</a>
+    <a href="#drinking">Drinking Water</a>
+    <a href="#city-water">City Water</a>
+    <a href="#well-water">Well Water</a>
+    <a href="#best-for-you">Best For You</a>
+    <a href="#hughes">Distributor</a>
+  </ul>
+  <a href="#contact" class="nav-cta">Contact Us</a>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="toggleMenu()">Home</a>
+  <a href="#water-problems" onclick="toggleMenu()">What's In Your Water</a>
+  <a href="#drinking" onclick="toggleMenu()">Drinking Water</a>
+  <a href="#city-water" onclick="toggleMenu()">City Water</a>
+  <a href="#well-water" onclick="toggleMenu()">Well Water</a>
+  <a href="#best-for-you" onclick="toggleMenu()">Best For You</a>
+  <a href="#hughes" onclick="toggleMenu()">Distributor</a>
+  <a href="#contact" onclick="toggleMenu()">Contact Us</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-inner">
+    <div class="hero-tag">Serving Sanford, North Carolina</div>
+    <h1 class="hero-h1">Safe. Soft.<br><em>Filtered</em> Water<br>at Your Door.</h1>
+    <p class="hero-sub">Do you drink bottled water because your tap water tastes off — or because you're not sure it's safe? We'll fix your water. Product selection is easy with our five-step evaluation process.</p>
+    <div class="hero-btns">
+      <a href="#process" class="btn-primary">Start Your Evaluation</a>
+      <a href="#water-problems" class="btn-outline">What's In Your Water?</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">99.99%</div>
+        <div class="hero-stat-label">Bacteria Eliminated by UV</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">20+</div>
+        <div class="hero-stat-label">Contaminants Removed</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">5</div>
+        <div class="hero-stat-label">Step Evaluation Process</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S IN YOUR WATER -->
+<section id="water-problems">
+  <div class="section-inner">
+    <div class="section-label">The Problem</div>
+    <h2 class="section-h2">What's In Your Water?</h2>
+    <p class="section-intro">Your tap water may contain far more than you realize. These contaminants can affect your health, your plumbing, and the taste and smell of your water.</p>
+    <div class="problems-grid fade-up">
+      <div class="problem-chip"><span class="icon">⚗️</span>Trihalomethanes (linked to cancer)</div>
+      <div class="problem-chip"><span class="icon">🌿</span>Nitrates (from fertilizer)</div>
+      <div class="problem-chip"><span class="icon">🔬</span>Micro-Plastics</div>
+      <div class="problem-chip"><span class="icon">☣️</span>PFOS – Forever Chemicals</div>
+      <div class="problem-chip"><span class="icon">🦠</span>Bacteria & Viruses</div>
+      <div class="problem-chip"><span class="icon">⚡</span>Arsenic</div>
+      <div class="problem-chip"><span class="icon">🧪</span>Fluoride</div>
+      <div class="problem-chip"><span class="icon">🔩</span>Lead & Heavy Metals</div>
+      <div class="problem-chip"><span class="icon">💨</span>Radon</div>
+      <div class="problem-chip"><span class="icon">🧴</span>Acetone & Benzene</div>
+      <div class="problem-chip"><span class="icon">🌊</span>Water Hardness</div>
+      <div class="problem-chip"><span class="icon">🦀</span>Iron & Manganese</div>
+      <div class="problem-chip"><span class="icon">🥚</span>Rotten Egg Odors (H₂S)</div>
+      <div class="problem-chip"><span class="icon">💧</span>Sediment</div>
+      <div class="problem-chip"><span class="icon">🧫</span>Chlorine / Chloramines</div>
+      <div class="problem-chip"><span class="icon">🌫️</span>VOCs & Pesticides</div>
+    </div>
+  </div>
+</section>
+
+<!-- EVALUATION PROCESS -->
+<section id="process" style="background:#111;">
+  <div class="section-inner">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-h2">The Evaluation Process</h2>
+    <p class="section-intro">Choosing the right water system is simple when you follow our five-step approach.</p>
+    <div class="process-steps fade-up">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <div class="step-title">List What You Don't Like</div>
+        <p class="step-desc">Write down any taste, odor, appearance, or safety concerns about your current water.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <div class="step-title">Test Your Water</div>
+        <p class="step-desc">Identify specific contaminants so you can target the right solution for your home.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <div class="step-title">Review Options</div>
+        <p class="step-desc">Browse our product lines for city water, well water, drinking water, or combinations.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <div class="step-title">Set Your Budget</div>
+        <p class="step-desc">We have solutions from affordable whole-house cartridge filters to comprehensive treatment plants.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">05</div>
+        <div class="step-title">Contact & Install</div>
+        <p class="step-desc">Reach us or Hughes Supply in Sanford and book your professional installation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DRINKING WATER – RO-4 -->
+<section id="drinking">
+  <div class="section-inner">
+    <div class="section-label">Drinking Water</div>
+    <h2 class="section-h2">Best Drinking Water Possible</h2>
+    <p class="section-intro" style="color:#ccc;">Our RO-4 reverse osmosis system installs under your kitchen sink and dispenses purified water through a dedicated countertop faucet. No more bottled water.</p>
+    <div class="ro-grid fade-up">
+      <div class="ro-card">
+        <h3>RO Technology Removes / Reduces:</h3>
+        <ul class="ro-list">
+          <li>Trihalomethanes</li><li>Micro-Plastics</li>
+          <li>PFOS</li><li>Nitrates</li>
+          <li>Fluoride</li><li>Sodium</li>
+          <li>Arsenic</li><li>Lead</li>
+          <li>Heavy Metals</li><li>Bacteria</li>
+          <li>Viruses</li><li>Cysts</li>
+          <li>Pesticides</li><li>Chlorine</li>
+          <li>Chloramines</li><li>VOCs</li>
+          <li>Sediment</li><li>Tastes & Odors</li>
+        </ul>
+        <div class="ro-model-badge">Model RO-4</div>
+      </div>
+      <div>
+        <p class="ro-feature">The <strong>RO-4</strong> features quick-change cartridges — exclusively available from Safety Zone Water®. The system and storage tank install cleanly under your sink, with a dedicated faucet mounted right on your countertop for instant access to purified water.</p>
+        <br>
+        <p class="ro-feature" style="color:#ccc;">Say goodbye to buying, carrying, and recycling plastic bottles. Pure, great-tasting water on demand, right from your own tap.</p>
+        <br>
+        <a href="#contact" class="btn-primary" style="margin-top:1rem;">Request a Quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CITY WATER PRODUCTS -->
+<section id="city-water">
+  <div class="section-inner">
+    <div class="section-label">City Water Solutions</div>
+    <h2 class="section-h2">Whole House Systems for City Water</h2>
+    <p class="section-intro">From combination filter-softener systems to salt-free scale control, we have the right whole-house solution for your city water needs.</p>
+    <div class="product-cards fade-up">
+
+      <div class="product-card">
+        <span class="product-card-badge">Best of Best</span>
+        <h3>Combo Filter + Softener</h3>
+        <p>The ultimate solution: filtered and softened water for your entire home. Single or dual tank depending on size.</p>
+        <div class="product-card-models">
+          <div class="model-item"><span>Average / Above Average</span><span class="model-num">COMBO-1-150</span></div>
+          <div class="model-item"><span>Large Homes</span><span class="model-num">COMBO-2-150-A</span></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="product-card-badge">Salt-Free</span>
+        <h3>Crown Salt-Free Systems™</h3>
+        <p>No salt, no maintenance. Five-technology filtration with magnetic scale inhibitor for city water.</p>
+        <div class="product-card-models">
+          <div class="model-item"><span>Avg/Above (Non-Electric)</span><span class="model-num">CROWN5-150-NE-J</span></div>
+          <div class="model-item"><span>Avg/Above (Auto)</span><span class="model-num">CROWN5-150-A-J</span></div>
+          <div class="model-item"><span>Large (Auto)</span><span class="model-num">CROWN5-250-A</span></div>
+          <div class="model-item"><span>Estate (Auto)</span><span class="model-num">CROWN5-300-A</span></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="product-card-badge">Water Softeners</span>
+        <h3>City Water Softeners</h3>
+        <p>For moderate to high hardness areas. No more scale, fewer plumbing repairs, softer skin and hair.</p>
+        <div class="product-card-models">
+          <div class="model-item"><span>Average</span><span class="model-num">WC-100</span></div>
+          <div class="model-item"><span>Above Average</span><span class="model-num">WC-150</span></div>
+          <div class="model-item"><span>Large</span><span class="model-num">WC-250</span></div>
+          <div class="model-item"><span>Estate</span><span class="model-num">WC-300</span></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="product-card-badge">Filtration</span>
+        <h3>Whole House Water Filters</h3>
+        <p>Catalytic coconut shell carbon removes chlorine, chloramines, VOCs, pesticides, radon, and odors.</p>
+        <div class="product-card-models">
+          <div class="model-item"><span>Average</span><span class="model-num">WHF-100-A</span></div>
+          <div class="model-item"><span>Above Average</span><span class="model-num">WHF-150-A</span></div>
+          <div class="model-item"><span>Large</span><span class="model-num">WHF-250-A</span></div>
+          <div class="model-item"><span>Estate</span><span class="model-num">WHF-300-A</span></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="product-card-badge">Budget Pick</span>
+        <h3>Big Bertha™ Water Filter</h3>
+        <p>Low-cost whole-house cartridge filter. No power needed. Removes chemicals, chlorine, tastes, odors, and sediment. Install it and forget it — media typically lasts 3–5 years.</p>
+        <div class="product-card-models">
+          <div class="model-item"><span>Avg / Above Average</span><span class="model-num">BIG BERTHA</span></div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <span class="product-card-badge">Disinfection</span>
+        <h3>UV Purifier</h3>
+        <p>Kills 99.99% of bacteria and viruses with no chemicals. Ideal when chlorine levels are insufficient. 9,000-hour lamp life with microprocessor monitoring.</p>
+        <div class="product-card-models">
+          <div class="model-item"><span>Avg / Above Average</span><span class="model-num">UV-12</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SOFT WATER BENEFITS -->
+<section id="soft-water">
+  <div class="section-inner">
+    <div class="section-label">Why Soft Water</div>
+    <h2 class="section-h2">Feel & See the Difference</h2>
+    <p class="section-intro">Soft water transforms daily life at home — from your skin and hair to your pipes and laundry.</p>
+    <div class="benefits-grid fade-up">
+      <div class="benefit-item">
+        <span class="benefit-icon">🛁</span>
+        <h4>Get Cleaner</h4>
+        <p>Soft water lathers better and rinses completely, leaving you feeling truly clean.</p>
+      </div>
+      <div class="benefit-item">
+        <span class="benefit-icon">✨</span>
+        <h4>Softer Skin</h4>
+        <p>No more dry, irritated skin from hard water mineral deposits.</p>
+      </div>
+      <div class="benefit-item">
+        <span class="benefit-icon">💇</span>
+        <h4>Great Hair Days</h4>
+        <p>Eliminate hard water residue for silkier, more manageable hair every day.</p>
+      </div>
+      <div class="benefit-item">
+        <span class="benefit-icon">🔧</span>
+        <h4>Protect Your Plumbing</h4>
+        <p>No scale buildup means fewer clogs, repairs, and extended appliance life.</p>
+      </div>
+      <div class="benefit-item">
+        <span class="benefit-icon">🧼</span>
+        <h4>No Soap Residue</h4>
+        <p>Soap fully dissolves in soft water — no more filmy buildup on tubs or dishes.</p>
+      </div>
+      <div class="benefit-item">
+        <span class="benefit-icon">👕</span>
+        <h4>Brighter Laundry</h4>
+        <p>Colors stay vibrant and fabrics stay soft without hard water stiffness and dullness.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WELL WATER PRODUCTS -->
+<section id="well-water">
+  <div class="section-inner">
+    <div class="section-label">Well Water Solutions</div>
+    <h2 class="section-h2">Well Water Treatment Systems</h2>
+    <p class="section-intro">Well water presents unique challenges. We have targeted solutions for hardness, iron, sulfur, bacteria, acidity, and more.</p>
+    <div class="well-grid fade-up">
+
+      <div class="well-card">
+        <span class="model-tag">WC-100 / 150 / 250 / 300</span>
+        <h3>Water Softeners</h3>
+        <p>Remove hardness minerals. Sized from average homes to estates. Water usage and pipe size are also factors.</p>
+      </div>
+
+      <div class="well-card">
+        <span class="model-tag">WC-150-TANNIN</span>
+        <h3>Softener with Tannin Resin</h3>
+        <p>Specifically designed for wells with tannins (brownish discoloration from organic matter).</p>
+      </div>
+
+      <div class="well-card">
+        <span class="model-tag">ISF-150-AD</span>
+        <h3>Iron & Sulfur Filter</h3>
+        <p>Removes iron and rotten egg odors from hydrogen sulfide using oxygen injection — no chemicals needed. Note: not for use when bacteria is present.</p>
+      </div>
+
+      <div class="well-card">
+        <span class="model-tag">SF-250-AD</span>
+        <h3>Hydrogen Sulfide Filter</h3>
+        <p>Dedicated whole-house backwashing filter for sulfur odors — the rotten egg smell in well water.</p>
+      </div>
+
+      <div class="well-card">
+        <span class="model-tag">WHF-SED-150-A</span>
+        <h3>Sediment Filter</h3>
+        <p>Whole-house automatic backwashing filter to remove sand, grit, and particulate from well water.</p>
+      </div>
+
+      <div class="well-card">
+        <span class="model-tag">AN-150-DH-A</span>
+        <h3>Acid Neutralizer</h3>
+        <p>Raises pH to prevent corrosion of pipes and fixtures caused by acidic (low pH) well water.</p>
+      </div>
+
+      <div class="well-card" style="border-top-color:#e04040;">
+        <span class="model-tag" style="color:#e04040;">HWTP-150-80 / HWTP-300-120</span>
+        <h3>Home Water Treatment Plant</h3>
+        <p>For wells with bacteria and serious quality problems. Complete package: chemical feed pump, hydrogen peroxide, solution tank, contact tank, whole-house filter, water softener, and more — all shipped on one pallet.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- UV PURIFIER DETAIL -->
+<section id="uv-purifier">
+  <div class="section-inner">
+    <div class="uv-inner fade-up">
+      <div>
+        <div class="section-label">UV Disinfection</div>
+        <h2 class="section-h2">Kill Bacteria Without Chemicals</h2>
+        <p style="color:#aaa; line-height:1.7; margin-bottom:1.5rem;">UV light physically destroys microorganisms by disrupting their cell walls — no chemicals, no by-products. Effective for city water with low chlorine and as a low-cost option for well water disinfection.</p>
+        <div class="uv-facts">
+          <div class="uv-fact"><span class="uv-fact-icon">⚡</span><p>Destroys 99.99% of bacteria and viruses</p></div>
+          <div class="uv-fact"><span class="uv-fact-icon">🛡️</span><p>Highly effective against Cryptosporidium and Giardia Cysts — resistant to chlorine</p></div>
+          <div class="uv-fact"><span class="uv-fact-icon">💡</span><p>9,000-hour lamp life — lamps typically replaced annually</p></div>
+          <div class="uv-fact"><span class="uv-fact-icon">🖥️</span><p>Microprocessor-controlled with audible and visible lamp failure alarms</p></div>
+          <div class="uv-fact"><span class="uv-fact-icon">🔧</span><p>Easy-service lamp connector, lamp life display (days remaining)</p></div>
+        </div>
+      </div>
+      <div style="background:rgba(255,255,255,0.03); padding:3rem; text-align:center; border:1px solid rgba(255,255,255,0.06);">
+        <div style="font-size:5rem; margin-bottom:1rem;">☀️</div>
+        <div style="font-family:'Bebas Neue', sans-serif; font-size:3rem; color:var(--yellow); letter-spacing:2px;">UV-12</div>
+        <p style="color:#aaa; margin:1rem 0; font-size:0.9rem; line-height:1.7;">Chemical-free UV purifier for city or well water. Kills microorganisms that chlorine can't touch.</p>
+        <a href="#contact" class="btn-primary" style="margin-top:1rem; display:inline-block;">Get a Quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEST FOR YOU TABLE -->
+<section id="best-for-you">
+  <div class="section-inner">
+    <div class="section-label" style="color:#fff; border-color:#fff;">Product Selector</div>
+    <h2 class="section-h2">What's Best For You?</h2>
+    <p class="section-intro" style="color:#ccc;">Use this quick-reference guide to find the right Safety Zone Water system for your home size and water source. <em style="font-style:normal; color:#aaa;">(Average = 1–2 baths; Above average = 3 baths; Large = 4–5 baths; Estate = 6+ baths)</em></p>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('city')">🏙️ City Water</button>
+      <button class="tab-btn" onclick="switchTab('well')">🌾 Well Water</button>
+    </div>
+    <div id="tab-city" class="tab-content active">
+      <table class="rec-table">
+        <thead><tr><th>System Type</th><th>Home Size</th><th>Model</th></tr></thead>
+        <tbody>
+          <tr><td>Combination Filter & Softener</td><td>Average / Above Average</td><td class="model-cell">COMBO-1-150</td></tr>
+          <tr><td>Combination Filter & Softener</td><td>Large</td><td class="model-cell">COMBO-2-150</td></tr>
+          <tr><td>Salt-Free Filter & Scale Inhibitor</td><td>Avg / Above Avg</td><td class="model-cell">CROWN5-150-NE-J / CROWN5-150-A-J</td></tr>
+          <tr><td>Salt-Free Filter & Scale Inhibitor</td><td>Large</td><td class="model-cell">CROWN5-250-A</td></tr>
+          <tr><td>Salt-Free Filter & Scale Inhibitor</td><td>Estate</td><td class="model-cell">CROWN5-300-A</td></tr>
+          <tr><td>Whole House Filter (Automatic)</td><td>Average</td><td class="model-cell">WHF-100-A</td></tr>
+          <tr><td>Whole House Filter (Automatic)</td><td>Above Average</td><td class="model-cell">WHF-150-A</td></tr>
+          <tr><td>Whole House Filter (Automatic)</td><td>Large</td><td class="model-cell">WHF-250-A</td></tr>
+          <tr><td>Whole House Filter (Automatic)</td><td>Estate</td><td class="model-cell">WHF-300-A</td></tr>
+          <tr><td>Low-Cost Cartridge Filter</td><td>Avg / Above Avg</td><td class="model-cell">BIG BERTHA</td></tr>
+          <tr><td>UV Purifier (chemical-free disinfection)</td><td>Avg / Above Avg</td><td class="model-cell">UV-12</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div id="tab-well" class="tab-content">
+      <table class="rec-table">
+        <thead><tr><th>System Type</th><th>Home Size</th><th>Model</th></tr></thead>
+        <tbody>
+          <tr><td>Water Softener</td><td>Average</td><td class="model-cell">WC-100</td></tr>
+          <tr><td>Water Softener</td><td>Above Average</td><td class="model-cell">WC-150</td></tr>
+          <tr><td>Water Softener</td><td>Large</td><td class="model-cell">WC-250</td></tr>
+          <tr><td>Water Softener</td><td>Estate</td><td class="model-cell">WC-300</td></tr>
+          <tr><td>Softener with Tannin Resin</td><td>Avg / Above Avg</td><td class="model-cell">WC-150-TANNIN</td></tr>
+          <tr><td>Iron & Sulfur Filter</td><td>Avg / Above Avg</td><td class="model-cell">ISF-150-AD</td></tr>
+          <tr><td>Hydrogen Sulfide Filter</td><td>Avg / Above Avg / Large</td><td class="model-cell">SF-250-AD</td></tr>
+          <tr><td>Sediment Backwashing Filter</td><td>Avg / Above Avg</td><td class="model-cell">WHF-SED-150-A</td></tr>
+          <tr><td>Acid Neutralizer (raise pH)</td><td>Avg / Above Avg</td><td class="model-cell">AN-150-DH-A</td></tr>
+          <tr><td>Home Water Treatment Plant</td><td>Avg / Above Avg</td><td class="model-cell">HWTP-150-80</td></tr>
+          <tr><td>Home Water Treatment Plant</td><td>Large / Estate</td><td class="model-cell">HWTP-300-120</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- HUGHES SUPPLY -->
+<section id="hughes">
+  <div class="section-inner">
+    <div class="hughes-inner fade-up">
+      <div class="hughes-text">
+        <div class="section-label">Local Distributor</div>
+        <h2>Hughes Supply Sanford</h2>
+        <p>For prompt local service in the Sanford, NC area, contact our authorized distributor Hughes Supply. Their team can help you select the right system and connect you with a local plumber for installation.</p>
+        <div class="phone">📞 919-776-6330</div>
+        <p class="address">
+          <strong>Hughes Supply Sanford</strong><br>
+          923 Short Street<br>
+          Sanford, NC 27330<br>
+          General Manager: Kevin Fryer
+        </p>
+        <br>
+        <a href="#contact" class="btn-primary">Send an Inquiry</a>
+      </div>
+      <div class="hughes-badge">
+        <p>Authorized Distributor</p>
+        <h3>SAFETY ZONE<br>WATER SYSTEMS</h3>
+        <p class="sub">Sanford, North Carolina</p>
+        <br>
+        <div style="width:60px; height:3px; background:var(--yellow); margin:0 auto 1rem;"></div>
+        <p style="font-size:0.8rem; color:#aaa; line-height:1.6;">Serving the Sanford area with professional water treatment installation and service.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-grid fade-up">
+      <div class="contact-info">
+        <div class="section-label">Get In Touch</div>
+        <h2 class="section-h2">Contact Us</h2>
+        <p style="color:#888; line-height:1.7; margin-bottom:2rem;">Ready to fix your water? Fill out the form and we'll connect you with our Sanford, NC distributor to get you started.</p>
+        <h3 class="contact-info-h3" style="font-family:'Bebas Neue',sans-serif; font-size:1.3rem; letter-spacing:1px; margin-bottom:1.5rem; color:var(--yellow);">Hughes Supply Sanford</h3>
+        <div class="contact-detail">
+          <span class="contact-detail-icon">📍</span>
+          <div class="contact-detail-text">
+            <strong>Address</strong>
+            923 Short Street, Sanford, NC 27330
+          </div>
+        </div>
+        <div class="contact-detail">
+          <span class="contact-detail-icon">📞</span>
+          <div class="contact-detail-text">
+            <strong>Help Desk</strong>
+            919-776-6330
+          </div>
+        </div>
+        <div class="contact-detail">
+          <span class="contact-detail-icon">👤</span>
+          <div class="contact-detail-text">
+            <strong>General Manager</strong>
+            Kevin Fryer
+          </div>
+        </div>
+        <div class="contact-detail">
+          <span class="contact-detail-icon">🌐</span>
+          <div class="contact-detail-text">
+            <strong>Web</strong>
+            safetyzonewater.com/sanfordnc
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="John">
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Smith">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>City</label>
+              <input type="text" placeholder="Sanford">
+            </div>
+            <div class="form-group">
+              <label>State</label>
+              <input type="text" placeholder="NC">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Cell Phone</label>
+              <input type="tel" placeholder="(919) 000-0000">
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="you@email.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Products of Interest</label>
+            <select>
+              <option value="">Select a product...</option>
+              <option>RO-4 Reverse Osmosis Drinking Water</option>
+              <option>Combination Filter & Softener (City)</option>
+              <option>Crown Salt-Free Systems</option>
+              <option>Whole House Water Filter (City)</option>
+              <option>Water Softener (City or Well)</option>
+              <option>Big Bertha Cartridge Filter</option>
+              <option>UV Purifier</option>
+              <option>Iron & Sulfur Filter (Well)</option>
+              <option>Home Water Treatment Plant (Well)</option>
+              <option>Acid Neutralizer (Well)</option>
+              <option>Not sure – need advice</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message (optional)</label>
+            <textarea placeholder="Tell us about your water concerns..."></textarea>
+          </div>
+          <button class="submit-btn" onclick="handleSubmit()">Send Inquiry →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">SAFETY ZONE WATER SYSTEMS</div>
+  <p class="footer-tagline">Safe. Soft. Filtered. — Serving Sanford, North Carolina via Hughes Supply</p>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#water-problems">Water Problems</a>
+    <a href="#drinking">Drinking Water</a>
+    <a href="#city-water">City Water</a>
+    <a href="#well-water">Well Water</a>
+    <a href="#best-for-you">Best For You</a>
+    <a href="#hughes">Distributor</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <p class="footer-copy">© 2024 Safety Zone Water Systems. Distributed locally by Hughes Supply, Sanford NC — 919-776-6330</p>
+</footer>
+
+<div class="toast" id="toast">✓ Your inquiry has been sent! We'll be in touch soon.</div>
+
+<script>
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Tab switching
+  function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Form submit
+  function handleSubmit() {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 4000);
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Close mobile menu on scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('mobileMenu').classList.remove('open');
+  });
+</script>
+</body>
+</html>
